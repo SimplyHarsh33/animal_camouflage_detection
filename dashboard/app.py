@@ -49,6 +49,10 @@ latest_telemetry = {
 state_lock = threading.Lock()
 frame_lock = threading.Lock()
 
+# Confirmed wildlife sightings list (populated by /animal_patrol/confirmed_sightings)
+confirmed_sightings = []
+sightings_lock = threading.Lock()
+
 # Subprocess tracking (for ROS 2 mode)
 active_processes = {
     "simulation": None,
@@ -529,6 +533,13 @@ class DashboardROSNode:
             10
         )
 
+        self.sightings_sub = self.node.create_subscription(
+            String,
+            '/animal_patrol/confirmed_sightings',
+            self.sightings_callback,
+            10
+        )
+
         self.has_annotated = False
 
     def image_callback(self, msg: Image):
@@ -581,6 +592,26 @@ class DashboardROSNode:
             if fsm and fsm != last_logged_state["fsm"]:
                 last_logged_state["fsm"] = fsm
                 add_system_log("FSM", f"Autonomy State Transition -> [{fsm}]")
+        except Exception:
+            pass
+
+    def sightings_callback(self, msg: String):
+        """Update the global confirmed sightings list from the patrol node."""
+        global confirmed_sightings
+        try:
+            data = json.loads(msg.data)
+            with sightings_lock:
+                confirmed_sightings = data
+            # Log only new entries (compare length)
+            if data:
+                latest = data[-1]
+                add_system_log(
+                    "CONFIRM",
+                    f"✅ DEER #{latest.get('id')} CONFIRMED | "
+                    f"conf={latest.get('confidence', 0)*100:.1f}% | "
+                    f"dist={latest.get('distance_m', 0):.1f}m | "
+                    f"coords=({latest.get('world_x', 0):.1f}, {latest.get('world_y', 0):.1f})"
+                )
         except Exception:
             pass
 
@@ -711,6 +742,23 @@ def get_telemetry():
 def clear_logs():
     system_event_logs.clear()
     add_system_log("INFO", "Console logs cleared.")
+    return jsonify({"status": "cleared"})
+
+
+@app.route('/api/sightings', methods=['GET'])
+def get_sightings():
+    """Return the persistent list of confirmed wildlife sightings."""
+    with sightings_lock:
+        return jsonify(list(confirmed_sightings))
+
+
+@app.route('/api/sightings/clear', methods=['POST'])
+def clear_sightings():
+    """Reset the confirmed sightings log (useful when restarting a patrol run)."""
+    global confirmed_sightings
+    with sightings_lock:
+        confirmed_sightings = []
+    add_system_log("INFO", "Confirmed sightings log cleared.")
     return jsonify({"status": "cleared"})
 
 

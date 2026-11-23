@@ -701,6 +701,49 @@
         </p>
       </div>
 
+      <!-- Confirmed Wildlife Sightings Panel -->
+      <div class="card" style="display: flex; flex-direction: column; gap: 8px;">
+        <div class="card-title" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px;">
+          <span style="display: flex; align-items: center; gap: 6px;">
+            <span>📍</span>
+            <span>Confirmed Wildlife Sightings</span>
+          </span>
+          <div style="display: flex; gap: 8px; align-items: center;">
+            <span id="sightings-count-badge" style="background: rgba(16,185,129,0.15); border: 1px solid rgba(16,185,129,0.3); color: #34d399; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 9999px; font-family: 'JetBrains Mono', monospace;">0 confirmed</span>
+            <button type="button" class="btn" style="padding: 3px 8px; font-size: 10.5px; background: #1e293b; border: 1px solid #334155; color: #94a3b8; border-radius: 6px;" onclick="clearSightings()">
+              🗑️ Clear
+            </button>
+          </div>
+        </div>
+
+        <div id="sightings-table-wrapper" style="
+          background: #050811;
+          border: 1px solid #1e293b;
+          border-radius: 8px;
+          height: 160px;
+          overflow-y: auto;
+          box-shadow: inset 0 2px 6px rgba(0,0,0,0.6);
+        ">
+          <table style="width: 100%; border-collapse: collapse; font-family: 'JetBrains Mono', monospace; font-size: 10.5px;">
+            <thead>
+              <tr style="position: sticky; top: 0; background: #0d1626; color: #64748b; text-align: left; border-bottom: 1px solid #1e293b;">
+                <th style="padding: 5px 8px; white-space: nowrap;">#</th>
+                <th style="padding: 5px 8px; white-space: nowrap;">Time</th>
+                <th style="padding: 5px 8px; white-space: nowrap;">Conf</th>
+                <th style="padding: 5px 8px; white-space: nowrap;">Dist</th>
+                <th style="padding: 5px 8px; white-space: nowrap;">World X</th>
+                <th style="padding: 5px 8px; white-space: nowrap;">World Y</th>
+              </tr>
+            </thead>
+            <tbody id="sightings-table-body">
+              <tr>
+                <td colspan="6" style="padding: 20px 8px; color: #334155; text-align: center;">No confirmed sightings yet — start patrol to populate.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
       <!-- Live Mission Control Terminal Console Card -->
       <div class="card" style="display: flex; flex-direction: column; gap: 8px;">
         <div class="card-title" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px;">
@@ -986,10 +1029,15 @@
           const badge = document.getElementById('val-fsm-state');
           badge.innerText = data.fsm_state;
           badge.className = 'state-badge';
-          if (data.fsm_state.includes('SCAN')) badge.classList.add('state-scan');
-          else if (data.fsm_state.includes('CREEP')) badge.classList.add('state-creep');
-          else if (data.fsm_state.includes('TRACK')) badge.classList.add('state-track');
-          else if (data.fsm_state.includes('BOUNCE')) badge.classList.add('state-bounce');
+          badge.style.background = '';
+          badge.style.color = '';
+          badge.style.borderColor = '';
+          if (data.fsm_state.includes('SCAN'))         badge.classList.add('state-scan');
+          else if (data.fsm_state.includes('CREEP'))   badge.classList.add('state-creep');
+          else if (data.fsm_state.includes('ALIGN'))   { badge.style.background='rgba(139,92,246,0.18)'; badge.style.color='#a78bfa'; badge.style.borderColor='rgba(139,92,246,0.4)'; }
+          else if (data.fsm_state.includes('TRACK'))   badge.classList.add('state-track');
+          else if (data.fsm_state.includes('CONFIRM')) { badge.style.background='rgba(16,185,129,0.25)'; badge.style.color='#34d399'; badge.style.borderColor='rgba(16,185,129,0.6)'; }
+          else if (data.fsm_state.includes('BOUNCE'))  badge.classList.add('state-bounce');
         }
 
         if (data.inspected_count !== undefined) {
@@ -1025,6 +1073,7 @@
         else if (log.level === 'SYSTEM') tagColor = '#f43f5e'; // red-pink
         else if (log.level === 'WORLD') tagColor = '#10b981'; // emerald
         else if (log.level === 'SNAPSHOT') tagColor = '#a855f7'; // violet
+        else if (log.level === 'CONFIRM') tagColor = '#00e5ff'; // cyan — confirmed sighting
 
         html += `<div style="margin-bottom: 2px;"><span style="color: #64748b;">[${log.time}]</span> <span style="color: ${tagColor}; font-weight: 700;">[${log.level}]</span> <span style="color: #f1f5f9;">${escapeHtml(log.msg)}</span></div>`;
       });
@@ -1048,6 +1097,65 @@
         .then(() => {
           lastRenderedLogCount = 0;
           document.getElementById('terminal-console-box').innerHTML = '<div style="color: #64748b;">Console logs cleared.</div>';
+        });
+    }
+
+    // ── Confirmed Wildlife Sightings ─────────────────────────────────────────
+    let lastSightingsCount = 0;
+
+    function renderSightings(sightings) {
+      const tbody = document.getElementById('sightings-table-body');
+      const badge = document.getElementById('sightings-count-badge');
+      if (!tbody || !Array.isArray(sightings)) return;
+
+      badge.innerText = `${sightings.length} confirmed`;
+
+      if (sightings.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="padding: 20px 8px; color: #334155; text-align: center;">No confirmed sightings yet — start patrol to populate.</td></tr>';
+        return;
+      }
+
+      let html = '';
+      sightings.forEach(s => {
+        const confPct = ((s.confidence || 0) * 100).toFixed(1);
+        const dist    = (s.distance_m || 0).toFixed(1);
+        const wx      = (s.world_x !== undefined ? s.world_x : '?');
+        const wy      = (s.world_y !== undefined ? s.world_y : '?');
+        const timeStr = s.timestamp || '--';
+        html += `<tr style="border-bottom: 1px solid #0f172a;">
+          <td style="padding: 5px 8px; color: #34d399; font-weight: 700;">#${s.id}</td>
+          <td style="padding: 5px 8px; color: #64748b;">${timeStr}</td>
+          <td style="padding: 5px 8px; color: #00e5ff;">${confPct}%</td>
+          <td style="padding: 5px 8px; color: #f8fafc;">${dist}m</td>
+          <td style="padding: 5px 8px; color: #fbbf24;">${wx}</td>
+          <td style="padding: 5px 8px; color: #fbbf24;">${wy}</td>
+        </tr>`;
+      });
+      tbody.innerHTML = html;
+
+      // Auto-scroll table to newest entry
+      const wrapper = document.getElementById('sightings-table-wrapper');
+      if (wrapper) wrapper.scrollTop = wrapper.scrollHeight;
+    }
+
+    // Poll sightings at 1 Hz (they change rarely — only on deer confirmation)
+    setInterval(() => {
+      fetch('/api/sightings')
+        .then(res => res.json())
+        .then(data => {
+          if (data.length !== lastSightingsCount) {
+            lastSightingsCount = data.length;
+            renderSightings(data);
+          }
+        })
+        .catch(() => {});
+    }, 1000);
+
+    function clearSightings() {
+      fetch('/api/sightings/clear', { method: 'POST' })
+        .then(() => {
+          lastSightingsCount = 0;
+          renderSightings([]);
         });
     }
   </script>
