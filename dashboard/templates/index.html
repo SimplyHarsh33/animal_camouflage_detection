@@ -1038,6 +1038,7 @@
           else if (data.fsm_state.includes('TRACK'))   badge.classList.add('state-track');
           else if (data.fsm_state.includes('CONFIRM')) { badge.style.background='rgba(16,185,129,0.25)'; badge.style.color='#34d399'; badge.style.borderColor='rgba(16,185,129,0.6)'; }
           else if (data.fsm_state.includes('BOUNCE'))  badge.classList.add('state-bounce');
+         else if (data.fsm_state.includes('DEPART')) { badge.style.background='rgba(245,158,11,0.20)'; badge.style.color='#fbbf24'; badge.style.borderColor='rgba(245,158,11,0.5)'; }
         }
 
         if (data.inspected_count !== undefined) {
