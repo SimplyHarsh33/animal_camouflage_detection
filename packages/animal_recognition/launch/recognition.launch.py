@@ -20,8 +20,8 @@ def generate_launch_description():
 
     frame_skip_arg = DeclareLaunchArgument(
         'frame_skip',
-        default_value='1',
-        description='Number of frames to skip between YOLO inferences for CPU optimization'
+        default_value='2',
+        description='Frames to skip between YOLO inferences: 2 = every 3rd frame (~5 Hz at 15 Hz camera)'
     )
 
     clahe_arg = DeclareLaunchArgument(

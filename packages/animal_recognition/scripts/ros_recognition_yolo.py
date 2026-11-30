@@ -25,7 +25,7 @@ import threading
 try:
     import torch
     # Restrict PyTorch CPU threads to avoid starving Gazebo simulation physics
-    torch.set_num_threads(2)
+    torch.set_num_threads(3)
 except Exception:
     pass
 
@@ -45,7 +45,7 @@ class CamouflageDetectionNode(Node):
         self.declare_parameter('confidence_threshold', 0.22)
         self.declare_parameter('enable_clahe_enhancement', True)
         self.declare_parameter('target_animal', 'deer')
-        self.declare_parameter('frame_skip', 1)  # 1 = run YOLO every 2nd frame (cuts CPU in half)
+        self.declare_parameter('frame_skip', 2)  # 2 = run YOLO every 3rd frame (~5 Hz at 15 Hz camera)
         self.declare_parameter('show_window', True)  # Display live OpenCV GUI window
 
         self.model_path = self.get_parameter('model_path').get_parameter_value().string_value
@@ -151,7 +151,7 @@ class CamouflageDetectionNode(Node):
         self.noise_coco_classes = {'bird', 'potted plant', 'kite', 'bench', 'chair', 'umbrella'}
 
         # Performance Architecture: Decoupled Asynchronous Inference Worker
-        self.declare_parameter('inference_imgsz', 384)
+        self.declare_parameter('inference_imgsz', 320)
         self.inference_imgsz = self.get_parameter('inference_imgsz').get_parameter_value().integer_value
 
         self.infer_lock = threading.Lock()
@@ -228,7 +228,7 @@ class CamouflageDetectionNode(Node):
                 except Exception as e:
                     self.get_logger().error(f'Inference worker error: {e}')
 
-            time.sleep(0.005)
+            time.sleep(0.010)  # yield CPU between inference passes (~100 Hz poll max)
 
     def preprocess_for_camouflage(self, cv_image):
         """
