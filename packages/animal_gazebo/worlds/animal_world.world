@@ -1,6 +1,6 @@
 <?xml version="1.0" ?>
 <sdf version="1.6">
-  <world name="procedural_forest_seed_56">
+  <world name="procedural_forest_seed_230">
 
     <!-- ===== CPU OPTIMIZED PHYSICS ENGINE ===== -->
     <physics type="ode">
@@ -20,7 +20,7 @@
     <light type="directional" name="procedural_sun">
       <cast_shadows>false</cast_shadows>
       <pose>0 0 15 0 0 0</pose>
-      <diffuse>0.89 0.88 0.78 1.0</diffuse>
+      <diffuse>0.93 0.84 0.78 1.0</diffuse>
       <specular>0.15 0.15 0.15 1.0</specular>
       <attenuation>
         <range>1000</range>
@@ -28,7 +28,7 @@
         <linear>0.01</linear>
         <quadratic>0.001</quadratic>
       </attenuation>
-      <direction>-0.015 -0.407 -0.913</direction>
+      <direction>0.066 0.618 -0.783</direction>
     </light>
 
     <!-- ===== GROUND PLANE ===== -->
@@ -41,619 +41,463 @@
       <name>perimeter_n_0</name>
       <uri>model://pine_tree</uri>
       <static>true</static>
-      <pose>-11.0 11.0 0.0 0 0 2.9275</pose>
+      <pose>-11.0 11.0 0.0 0 0 1.288</pose>
     </include>
     <include>
       <name>perimeter_s_0</name>
       <uri>model://pine_tree</uri>
       <static>true</static>
-      <pose>-11.0 -11.0 0.0 0 0 0.3755</pose>
+      <pose>-11.0 -11.0 0.0 0 0 -1.2445</pose>
     </include>
     <include>
       <name>perimeter_n_1</name>
       <uri>model://oak_tree</uri>
       <static>true</static>
-      <pose>-8.6 11.0 0.0 0 0 -0.1654</pose>
+      <pose>-8.6 11.0 0.0 0 0 2.7597</pose>
     </include>
     <include>
       <name>perimeter_s_1</name>
       <uri>model://oak_tree</uri>
       <static>true</static>
-      <pose>-8.6 -11.0 0.0 0 0 0.1463</pose>
+      <pose>-8.6 -11.0 0.0 0 0 2.4208</pose>
     </include>
     <include>
       <name>perimeter_n_2</name>
       <uri>model://pine_tree</uri>
       <static>true</static>
-      <pose>-6.2 11.0 0.0 0 0 1.6818</pose>
+      <pose>-6.2 11.0 0.0 0 0 0.2326</pose>
     </include>
     <include>
       <name>perimeter_s_2</name>
       <uri>model://pine_tree</uri>
       <static>true</static>
-      <pose>-6.2 -11.0 0.0 0 0 3.07</pose>
+      <pose>-6.2 -11.0 0.0 0 0 1.002</pose>
     </include>
     <include>
       <name>perimeter_n_3</name>
       <uri>model://oak_tree</uri>
       <static>true</static>
-      <pose>-3.8 11.0 0.0 0 0 -0.4991</pose>
+      <pose>-3.8 11.0 0.0 0 0 1.6707</pose>
     </include>
     <include>
       <name>perimeter_s_3</name>
       <uri>model://oak_tree</uri>
       <static>true</static>
-      <pose>-3.8 -11.0 0.0 0 0 -1.6906</pose>
+      <pose>-3.8 -11.0 0.0 0 0 -0.0812</pose>
     </include>
     <include>
       <name>perimeter_n_4</name>
       <uri>model://pine_tree</uri>
       <static>true</static>
-      <pose>-1.4 11.0 0.0 0 0 -0.7874</pose>
+      <pose>-1.4 11.0 0.0 0 0 2.5641</pose>
     </include>
     <include>
       <name>perimeter_s_4</name>
       <uri>model://pine_tree</uri>
       <static>true</static>
-      <pose>-1.4 -11.0 0.0 0 0 -2.7162</pose>
+      <pose>-1.4 -11.0 0.0 0 0 2.3478</pose>
     </include>
     <include>
       <name>perimeter_n_5</name>
       <uri>model://oak_tree</uri>
       <static>true</static>
-      <pose>1.0 11.0 0.0 0 0 0.8999</pose>
+      <pose>1.0 11.0 0.0 0 0 2.343</pose>
     </include>
     <include>
       <name>perimeter_s_5</name>
       <uri>model://oak_tree</uri>
       <static>true</static>
-      <pose>1.0 -11.0 0.0 0 0 3.0951</pose>
+      <pose>1.0 -11.0 0.0 0 0 0.7712</pose>
     </include>
     <include>
       <name>perimeter_n_6</name>
       <uri>model://pine_tree</uri>
       <static>true</static>
-      <pose>3.4 11.0 0.0 0 0 -1.8396</pose>
+      <pose>3.4 11.0 0.0 0 0 1.6497</pose>
     </include>
     <include>
       <name>perimeter_s_6</name>
       <uri>model://pine_tree</uri>
       <static>true</static>
-      <pose>3.4 -11.0 0.0 0 0 1.6276</pose>
+      <pose>3.4 -11.0 0.0 0 0 3.0529</pose>
     </include>
     <include>
       <name>perimeter_n_7</name>
       <uri>model://oak_tree</uri>
       <static>true</static>
-      <pose>5.8 11.0 0.0 0 0 -1.8164</pose>
+      <pose>5.8 11.0 0.0 0 0 -3.135</pose>
     </include>
     <include>
       <name>perimeter_s_7</name>
       <uri>model://oak_tree</uri>
       <static>true</static>
-      <pose>5.8 -11.0 0.0 0 0 2.6996</pose>
+      <pose>5.8 -11.0 0.0 0 0 1.1695</pose>
     </include>
     <include>
       <name>perimeter_n_8</name>
       <uri>model://pine_tree</uri>
       <static>true</static>
-      <pose>8.2 11.0 0.0 0 0 0.3581</pose>
+      <pose>8.2 11.0 0.0 0 0 2.0426</pose>
     </include>
     <include>
       <name>perimeter_s_8</name>
       <uri>model://pine_tree</uri>
       <static>true</static>
-      <pose>8.2 -11.0 0.0 0 0 -0.7248</pose>
+      <pose>8.2 -11.0 0.0 0 0 -2.9927</pose>
     </include>
     <include>
       <name>perimeter_n_9</name>
       <uri>model://oak_tree</uri>
       <static>true</static>
-      <pose>10.6 11.0 0.0 0 0 -2.9509</pose>
+      <pose>10.6 11.0 0.0 0 0 1.713</pose>
     </include>
     <include>
       <name>perimeter_s_9</name>
       <uri>model://oak_tree</uri>
       <static>true</static>
-      <pose>10.6 -11.0 0.0 0 0 -2.1637</pose>
+      <pose>10.6 -11.0 0.0 0 0 -1.1864</pose>
     </include>
     <include>
       <name>perimeter_e_10</name>
       <uri>model://oak_tree</uri>
       <static>true</static>
-      <pose>11.0 -8.6 0.0 0 0 2.5254</pose>
+      <pose>11.0 -8.6 0.0 0 0 2.6235</pose>
     </include>
     <include>
       <name>perimeter_w_10</name>
       <uri>model://oak_tree</uri>
       <static>true</static>
-      <pose>-11.0 -8.6 0.0 0 0 -1.9694</pose>
+      <pose>-11.0 -8.6 0.0 0 0 -2.3407</pose>
     </include>
     <include>
       <name>perimeter_e_11</name>
       <uri>model://pine_tree</uri>
       <static>true</static>
-      <pose>11.0 -6.2 0.0 0 0 0.722</pose>
+      <pose>11.0 -6.2 0.0 0 0 -0.1467</pose>
     </include>
     <include>
       <name>perimeter_w_11</name>
       <uri>model://pine_tree</uri>
       <static>true</static>
-      <pose>-11.0 -6.2 0.0 0 0 0.3686</pose>
+      <pose>-11.0 -6.2 0.0 0 0 0.4032</pose>
     </include>
     <include>
       <name>perimeter_e_12</name>
       <uri>model://oak_tree</uri>
       <static>true</static>
-      <pose>11.0 -3.8 0.0 0 0 -0.351</pose>
+      <pose>11.0 -3.8 0.0 0 0 0.4635</pose>
     </include>
     <include>
       <name>perimeter_w_12</name>
       <uri>model://oak_tree</uri>
       <static>true</static>
-      <pose>-11.0 -3.8 0.0 0 0 1.3418</pose>
+      <pose>-11.0 -3.8 0.0 0 0 -1.3416</pose>
     </include>
     <include>
       <name>perimeter_e_13</name>
       <uri>model://pine_tree</uri>
       <static>true</static>
-      <pose>11.0 -1.4 0.0 0 0 -2.352</pose>
+      <pose>11.0 -1.4 0.0 0 0 -2.8965</pose>
     </include>
     <include>
       <name>perimeter_w_13</name>
       <uri>model://pine_tree</uri>
       <static>true</static>
-      <pose>-11.0 -1.4 0.0 0 0 1.0726</pose>
+      <pose>-11.0 -1.4 0.0 0 0 2.9489</pose>
     </include>
     <include>
       <name>perimeter_e_14</name>
       <uri>model://oak_tree</uri>
       <static>true</static>
-      <pose>11.0 1.0 0.0 0 0 -2.7434</pose>
+      <pose>11.0 1.0 0.0 0 0 -1.1631</pose>
     </include>
     <include>
       <name>perimeter_w_14</name>
       <uri>model://oak_tree</uri>
       <static>true</static>
-      <pose>-11.0 1.0 0.0 0 0 -1.7938</pose>
+      <pose>-11.0 1.0 0.0 0 0 1.3738</pose>
     </include>
     <include>
       <name>perimeter_e_15</name>
       <uri>model://pine_tree</uri>
       <static>true</static>
-      <pose>11.0 3.4 0.0 0 0 1.1005</pose>
+      <pose>11.0 3.4 0.0 0 0 0.0414</pose>
     </include>
     <include>
       <name>perimeter_w_15</name>
       <uri>model://pine_tree</uri>
       <static>true</static>
-      <pose>-11.0 3.4 0.0 0 0 -1.9473</pose>
+      <pose>-11.0 3.4 0.0 0 0 -1.2493</pose>
     </include>
     <include>
       <name>perimeter_e_16</name>
       <uri>model://oak_tree</uri>
       <static>true</static>
-      <pose>11.0 5.8 0.0 0 0 -2.2929</pose>
+      <pose>11.0 5.8 0.0 0 0 -1.7243</pose>
     </include>
     <include>
       <name>perimeter_w_16</name>
       <uri>model://oak_tree</uri>
       <static>true</static>
-      <pose>-11.0 5.8 0.0 0 0 -0.0199</pose>
+      <pose>-11.0 5.8 0.0 0 0 -0.2858</pose>
     </include>
     <include>
       <name>perimeter_e_17</name>
       <uri>model://pine_tree</uri>
       <static>true</static>
-      <pose>11.0 8.2 0.0 0 0 0.8798</pose>
+      <pose>11.0 8.2 0.0 0 0 2.5882</pose>
     </include>
     <include>
       <name>perimeter_w_17</name>
       <uri>model://pine_tree</uri>
       <static>true</static>
-      <pose>-11.0 8.2 0.0 0 0 -3.1086</pose>
+      <pose>-11.0 8.2 0.0 0 0 0.841</pose>
     </include>
     <include>
       <name>deer_close_1</name>
       <uri>model://deer</uri>
       <static>true</static>
-      <pose>2.46 2.652 0.0 0 0 -3.1367</pose>
+      <pose>3.121 -1.388 0.0 0 0 2.019</pose>
     </include>
     <include>
       <name>cover_close_1</name>
-      <uri>model://pine_tree</uri>
+      <uri>model://oak_tree</uri>
       <static>true</static>
-      <pose>1.538 1.684 0.0 0 0 -2.5219</pose>
+      <pose>2.049 -1.078 0.0 0 0 1.1093</pose>
     </include>
     <include>
       <name>deer_medium_2</name>
       <uri>model://deer</uri>
       <static>true</static>
-      <pose>4.938 2.63 0.0 0 0 1.3609</pose>
+      <pose>6.492 -0.368 0.0 0 0 1.3988</pose>
     </include>
     <include>
       <name>cover_medium_2</name>
-      <uri>model://pine_tree</uri>
+      <uri>model://rock</uri>
       <static>true</static>
-      <pose>3.658 2.309 0.0 0 0 -1.2497</pose>
+      <pose>5.364 -0.004 0.0 0 0 -2.1987</pose>
     </include>
     <include>
       <name>flank_medium_2</name>
-      <uri>model://rock</uri>
+      <uri>model://oak_tree</uri>
       <static>true</static>
-      <pose>5.785 1.413 0.0 0 0 0.1435</pose>
+      <pose>6.315 -2.0 0.0 0 0 2.6621</pose>
     </include>
     <include>
       <name>deer_far_3</name>
       <uri>model://deer</uri>
       <static>true</static>
-      <pose>3.794 6.176 0.0 0 0 -2.8988</pose>
+      <pose>1.378 8.709 0.0 0 0 -1.2093</pose>
     </include>
     <include>
       <name>cover_far_3</name>
-      <uri>model://pine_tree</uri>
+      <uri>model://oak_tree</uri>
       <static>true</static>
-      <pose>3.707 4.69 0.0 0 0 -2.2961</pose>
-    </include>
-    <include>
-      <name>flank_far_3</name>
-      <uri>model://rock</uri>
-      <static>true</static>
-      <pose>2.194 7.07 0.0 0 0 -2.3009</pose>
-    </include>
-    <include>
-      <name>deer_flank_4</name>
-      <uri>model://deer</uri>
-      <static>true</static>
-      <pose>-1.266 -7.594 0.0 0 0 0.3774</pose>
-    </include>
-    <include>
-      <name>cover_flank_4</name>
-      <uri>model://rock</uri>
-      <static>true</static>
-      <pose>-0.217 -6.448 0.0 0 0 1.3547</pose>
+      <pose>1.605 7.301 0.0 0 0 -0.915</pose>
     </include>
     <include>
       <name>tree_1</name>
-      <uri>model://pine_tree</uri>
+      <uri>model://oak_tree</uri>
       <static>true</static>
-      <pose>-3.456 0.571 0.0 0 0 2.1624</pose>
+      <pose>-6.328 -6.896 0.0 0 0 1.7535</pose>
     </include>
     <include>
       <name>tree_2</name>
       <uri>model://oak_tree</uri>
       <static>true</static>
-      <pose>3.84 -1.215 0.0 0 0 -0.4086</pose>
+      <pose>0.559 3.902 0.0 0 0 1.4714</pose>
     </include>
     <include>
       <name>tree_3</name>
       <uri>model://pine_tree</uri>
       <static>true</static>
-      <pose>-4.302 3.533 0.0 0 0 2.4681</pose>
+      <pose>8.8 -0.699 0.0 0 0 -0.2747</pose>
     </include>
     <include>
       <name>tree_4</name>
       <uri>model://pine_tree</uri>
       <static>true</static>
-      <pose>6.593 -5.166 0.0 0 0 2.4792</pose>
+      <pose>5.058 4.25 0.0 0 0 -0.7858</pose>
     </include>
     <include>
       <name>tree_5</name>
-      <uri>model://oak_tree</uri>
+      <uri>model://pine_tree</uri>
       <static>true</static>
-      <pose>5.103 8.892 0.0 0 0 1.7229</pose>
+      <pose>-5.518 1.414 0.0 0 0 -3.0092</pose>
     </include>
     <include>
       <name>tree_6</name>
       <uri>model://oak_tree</uri>
       <static>true</static>
-      <pose>-0.891 8.844 0.0 0 0 -1.7484</pose>
+      <pose>7.096 -7.646 0.0 0 0 -0.3949</pose>
     </include>
     <include>
       <name>tree_7</name>
-      <uri>model://oak_tree</uri>
+      <uri>model://pine_tree</uri>
       <static>true</static>
-      <pose>4.959 -8.533 0.0 0 0 -2.076</pose>
+      <pose>4.75 6.98 0.0 0 0 0.5584</pose>
     </include>
     <include>
       <name>tree_8</name>
       <uri>model://oak_tree</uri>
       <static>true</static>
-      <pose>8.461 -7.302 0.0 0 0 2.8973</pose>
+      <pose>0.638 -5.873 0.0 0 0 1.3672</pose>
     </include>
     <include>
       <name>tree_9</name>
-      <uri>model://oak_tree</uri>
+      <uri>model://pine_tree</uri>
       <static>true</static>
-      <pose>-2.64 -5.627 0.0 0 0 -0.1415</pose>
+      <pose>-5.163 -5.361 0.0 0 0 -0.4129</pose>
     </include>
     <include>
       <name>tree_10</name>
       <uri>model://oak_tree</uri>
       <static>true</static>
-      <pose>8.781 -5.074 0.0 0 0 1.5176</pose>
+      <pose>-7.671 -1.305 0.0 0 0 -2.6356</pose>
     </include>
     <include>
       <name>tree_11</name>
       <uri>model://pine_tree</uri>
       <static>true</static>
-      <pose>-0.058 7.083 0.0 0 0 -1.8067</pose>
+      <pose>8.724 -5.653 0.0 0 0 -0.0459</pose>
     </include>
     <include>
       <name>tree_12</name>
       <uri>model://oak_tree</uri>
       <static>true</static>
-      <pose>-2.005 -3.225 0.0 0 0 -2.738</pose>
+      <pose>-5.977 4.821 0.0 0 0 -0.2534</pose>
     </include>
     <include>
       <name>tree_13</name>
-      <uri>model://pine_tree</uri>
+      <uri>model://oak_tree</uri>
       <static>true</static>
-      <pose>1.322 -4.97 0.0 0 0 -1.2713</pose>
+      <pose>-5.185 7.526 0.0 0 0 0.4202</pose>
     </include>
     <include>
       <name>tree_14</name>
-      <uri>model://oak_tree</uri>
+      <uri>model://pine_tree</uri>
       <static>true</static>
-      <pose>-8.1 -0.19 0.0 0 0 0.2412</pose>
+      <pose>8.95 3.301 0.0 0 0 2.1757</pose>
     </include>
     <include>
       <name>tree_15</name>
       <uri>model://oak_tree</uri>
       <static>true</static>
-      <pose>-5.234 -3.52 0.0 0 0 1.6075</pose>
+      <pose>-8.56 1.12 0.0 0 0 2.1627</pose>
     </include>
     <include>
       <name>tree_16</name>
-      <uri>model://pine_tree</uri>
+      <uri>model://oak_tree</uri>
       <static>true</static>
-      <pose>1.989 -8.438 0.0 0 0 1.8603</pose>
+      <pose>2.57 2.885 0.0 0 0 0.3771</pose>
     </include>
     <include>
       <name>tree_17</name>
       <uri>model://oak_tree</uri>
       <static>true</static>
-      <pose>-8.4 -7.654 0.0 0 0 -1.5967</pose>
+      <pose>-3.204 -6.474 0.0 0 0 -2.2213</pose>
     </include>
     <include>
       <name>tree_18</name>
       <uri>model://oak_tree</uri>
       <static>true</static>
-      <pose>7.663 5.347 0.0 0 0 1.4126</pose>
+      <pose>1.86 -4.343 0.0 0 0 2.6603</pose>
     </include>
     <include>
       <name>tree_19</name>
-      <uri>model://oak_tree</uri>
+      <uri>model://pine_tree</uri>
       <static>true</static>
-      <pose>-6.084 -6.247 0.0 0 0 0.7268</pose>
+      <pose>-3.344 -4.134 0.0 0 0 -0.4217</pose>
     </include>
     <include>
       <name>tree_20</name>
       <uri>model://oak_tree</uri>
       <static>true</static>
-      <pose>-6.156 1.471 0.0 0 0 -1.7413</pose>
-    </include>
-    <include>
-      <name>tree_21</name>
-      <uri>model://pine_tree</uri>
-      <static>true</static>
-      <pose>-0.129 3.237 0.0 0 0 0.9612</pose>
-    </include>
-    <include>
-      <name>tree_22</name>
-      <uri>model://oak_tree</uri>
-      <static>true</static>
-      <pose>-6.447 7.129 0.0 0 0 -1.1881</pose>
-    </include>
-    <include>
-      <name>tree_23</name>
-      <uri>model://oak_tree</uri>
-      <static>true</static>
-      <pose>-5.627 5.023 0.0 0 0 -2.4173</pose>
-    </include>
-    <include>
-      <name>tree_24</name>
-      <uri>model://oak_tree</uri>
-      <static>true</static>
-      <pose>7.241 7.716 0.0 0 0 -1.4135</pose>
-    </include>
-    <include>
-      <name>tree_25</name>
-      <uri>model://pine_tree</uri>
-      <static>true</static>
-      <pose>-8.181 3.884 0.0 0 0 -2.3074</pose>
-    </include>
-    <include>
-      <name>tree_26</name>
-      <uri>model://oak_tree</uri>
-      <static>true</static>
-      <pose>8.595 0.049 0.0 0 0 2.3553</pose>
-    </include>
-    <include>
-      <name>tree_27</name>
-      <uri>model://oak_tree</uri>
-      <static>true</static>
-      <pose>-8.161 -2.583 0.0 0 0 -1.5752</pose>
-    </include>
-    <include>
-      <name>tree_28</name>
-      <uri>model://oak_tree</uri>
-      <static>true</static>
-      <pose>-5.517 -8.285 0.0 0 0 -0.4378</pose>
-    </include>
-    <include>
-      <name>tree_29</name>
-      <uri>model://oak_tree</uri>
-      <static>true</static>
-      <pose>4.678 -3.631 0.0 0 0 2.0199</pose>
-    </include>
-    <include>
-      <name>tree_30</name>
-      <uri>model://pine_tree</uri>
-      <static>true</static>
-      <pose>-7.25 -4.569 0.0 0 0 -2.9642</pose>
-    </include>
-    <include>
-      <name>tree_31</name>
-      <uri>model://oak_tree</uri>
-      <static>true</static>
-      <pose>-8.686 6.852 0.0 0 0 2.1914</pose>
-    </include>
-    <include>
-      <name>tree_32</name>
-      <uri>model://oak_tree</uri>
-      <static>true</static>
-      <pose>-4.624 8.549 0.0 0 0 -0.1941</pose>
-    </include>
-    <include>
-      <name>tree_33</name>
-      <uri>model://oak_tree</uri>
-      <static>true</static>
-      <pose>-4.157 -1.894 0.0 0 0 1.5547</pose>
-    </include>
-    <include>
-      <name>tree_34</name>
-      <uri>model://pine_tree</uri>
-      <static>true</static>
-      <pose>-2.248 6.668 0.0 0 0 3.129</pose>
-    </include>
-    <include>
-      <name>tree_35</name>
-      <uri>model://pine_tree</uri>
-      <static>true</static>
-      <pose>7.704 -1.704 0.0 0 0 0.8175</pose>
-    </include>
-    <include>
-      <name>tree_36</name>
-      <uri>model://pine_tree</uri>
-      <static>true</static>
-      <pose>3.575 -6.824 0.0 0 0 -0.2176</pose>
+      <pose>-8.556 -6.988 0.0 0 0 -2.581</pose>
     </include>
     <include>
       <name>rock_1</name>
       <uri>model://rock</uri>
       <static>true</static>
-      <pose>-8.982 1.375 0.0 0 0 -2.8624</pose>
+      <pose>-6.024 -3.123 0.0 0 0 1.9848</pose>
     </include>
     <include>
       <name>rock_2</name>
       <uri>model://rock</uri>
       <static>true</static>
-      <pose>5.835 -1.591 0.0 0 0 0.8581</pose>
+      <pose>-2.746 3.718 0.0 0 0 2.9293</pose>
     </include>
     <include>
       <name>rock_3</name>
       <uri>model://rock</uri>
       <static>true</static>
-      <pose>0.319 -3.236 0.0 0 0 1.1518</pose>
+      <pose>-3.103 7.566 0.0 0 0 1.4903</pose>
     </include>
     <include>
       <name>rock_4</name>
       <uri>model://rock</uri>
       <static>true</static>
-      <pose>8.978 7.847 0.0 0 0 1.6577</pose>
+      <pose>1.614 5.386 0.0 0 0 -0.484</pose>
     </include>
     <include>
       <name>rock_5</name>
       <uri>model://rock</uri>
       <static>true</static>
-      <pose>6.878 3.14 0.0 0 0 -2.3991</pose>
+      <pose>-6.904 7.739 0.0 0 0 -1.3405</pose>
     </include>
     <include>
       <name>rock_6</name>
       <uri>model://rock</uri>
       <static>true</static>
-      <pose>8.943 -3.177 0.0 0 0 -2.906</pose>
+      <pose>6.921 -4.711 0.0 0 0 1.1419</pose>
     </include>
     <include>
       <name>rock_7</name>
       <uri>model://rock</uri>
       <static>true</static>
-      <pose>8.259 2.425 0.0 0 0 -1.8285</pose>
+      <pose>0.323 -8.367 0.0 0 0 1.4239</pose>
     </include>
     <include>
       <name>rock_8</name>
       <uri>model://rock</uri>
       <static>true</static>
-      <pose>-0.152 5.031 0.0 0 0 1.4108</pose>
+      <pose>3.734 -2.997 0.0 0 0 0.4083</pose>
     </include>
     <include>
       <name>rock_9</name>
       <uri>model://rock</uri>
       <static>true</static>
-      <pose>-3.569 5.454 0.0 0 0 2.3005</pose>
+      <pose>4.841 2.001 0.0 0 0 -1.8373</pose>
     </include>
     <include>
       <name>rock_10</name>
       <uri>model://rock</uri>
       <static>true</static>
-      <pose>-6.558 8.961 0.0 0 0 1.2296</pose>
+      <pose>-0.689 -3.607 0.0 0 0 1.6644</pose>
     </include>
     <include>
       <name>rock_11</name>
       <uri>model://rock</uri>
       <static>true</static>
-      <pose>-4.229 -6.302 0.0 0 0 -0.3967</pose>
+      <pose>6.396 5.402 0.0 0 0 -0.058</pose>
     </include>
     <include>
       <name>rock_12</name>
       <uri>model://rock</uri>
       <static>true</static>
-      <pose>-2.819 -8.717 0.0 0 0 -3.0271</pose>
+      <pose>8.698 -8.353 0.0 0 0 0.6069</pose>
     </include>
     <include>
       <name>rock_13</name>
       <uri>model://rock</uri>
       <static>true</static>
-      <pose>5.946 6.076 0.0 0 0 2.6926</pose>
+      <pose>-8.515 7.906 0.0 0 0 -2.6588</pose>
     </include>
     <include>
       <name>rock_14</name>
       <uri>model://rock</uri>
       <static>true</static>
-      <pose>2.474 -2.88 0.0 0 0 -0.5353</pose>
-    </include>
-    <include>
-      <name>rock_15</name>
-      <uri>model://rock</uri>
-      <static>true</static>
-      <pose>4.014 0.499 0.0 0 0 -3.0753</pose>
-    </include>
-    <include>
-      <name>rock_16</name>
-      <uri>model://rock</uri>
-      <static>true</static>
-      <pose>-2.436 4.003 0.0 0 0 2.3814</pose>
-    </include>
-    <include>
-      <name>rock_17</name>
-      <uri>model://rock</uri>
-      <static>true</static>
-      <pose>-2.63 8.855 0.0 0 0 1.0925</pose>
-    </include>
-    <include>
-      <name>rock_19</name>
-      <uri>model://rock</uri>
-      <static>true</static>
-      <pose>-2.996 2.296 0.0 0 0 1.5824</pose>
-    </include>
-    <include>
-      <name>rock_21</name>
-      <uri>model://rock</uri>
-      <static>true</static>
-      <pose>-5.502 -0.687 0.0 0 0 3.1079</pose>
-    </include>
-    <include>
-      <name>rock_22</name>
-      <uri>model://rock</uri>
-      <static>true</static>
-      <pose>2.113 5.44 0.0 0 0 2.3944</pose>
-    </include>
-    <include>
-      <name>rock_23</name>
-      <uri>model://rock</uri>
-      <static>true</static>
-      <pose>1.435 8.577 0.0 0 0 2.2467</pose>
+      <pose>-2.212 -2.47 0.0 0 0 0.9628</pose>
     </include>
 
   </world>
